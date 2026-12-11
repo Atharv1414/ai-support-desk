@@ -1,0 +1,151 @@
+@use '../abstracts/tokens' as t;
+@use '../abstracts/mixins' as m;
+
+.button {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.3rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    border-color: var(--line-2);
+    background: var(--paper-2);
+    color: var(--ink-2);
+    cursor: not-allowed;
+    filter: none;
+  }
+
+  &--quiet {
+    background: transparent;
+    color: var(--accent);
+  }
+
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+
+  &:disabled {
+    color: var(--ink-2);
+    cursor: not-allowed;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+
+  &__label {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  &__hint {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 0.92rem;
+  }
+
+  &__error {
+    margin: 0;
+    color: var(--alert);
+    font-weight: 600;
+  }
+
+  &--error input {
+    border-color: var(--alert);
+  }
+
+  &--grow {
+    flex: 1 1 16rem;
+  }
+
+  input,
+  select {
+    min-height: 2.9rem;
+    padding: 0.5rem 0.75rem;
+    border: 1.5px solid var(--line-2);
+    border-radius: var(--radius);
+    background: var(--card);
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.95rem;
+  border: 1.5px solid var(--line-2);
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+
+  &__count {
+    color: var(--ink-2);
+    font-family: t.font('mono');
+    font-size: 0.85em;
+  }
+
+  &[aria-pressed='true'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+
+    .chip__count {
+      color: inherit;
+    }
+  }
+}
+
+.message {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--ok);
+  background: var(--paper-2);
+
+  &--bad {
+    border-color: var(--alert);
+  }
+}
+
+.table-scroll {
+  overflow-x: auto;
+
+  &:focus-visible {
+    @include m.focus-ring;
+  }
+}

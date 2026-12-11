@@ -1,0 +1,365 @@
+@use '../abstracts/tokens' as t;
+@use '../abstracts/mixins' as m;
+
+.badge {
+  display: inline-block;
+  margin: 0;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &--waiting {
+    background: var(--waiting-bg);
+    color: var(--waiting);
+  }
+
+  &--with_person {
+    background: var(--person-bg);
+    color: var(--person);
+  }
+
+  &--answered,
+  &--ok {
+    background: var(--answered-bg);
+    color: var(--answered);
+  }
+
+  &--warn {
+    background: var(--waiting-bg);
+    color: var(--waiting);
+  }
+
+  &--alarm {
+    background: var(--alarm-bg);
+    color: var(--alarm);
+  }
+}
+
+.desk {
+  padding-top: 2.5rem;
+
+  &__intro h1 {
+    max-width: 18em;
+    margin-bottom: 0.3em;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem 2.5rem;
+    align-items: start;
+    margin-top: 2rem;
+
+    @include m.above('lg') {
+      grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+    }
+  }
+}
+
+.inbox {
+  @include m.above('lg') {
+    position: sticky;
+    top: 1rem;
+  }
+
+  &__title {
+    @include m.visually-hidden;
+  }
+
+  .chips {
+    margin-bottom: 0.9rem;
+  }
+
+  &__hint {
+    margin-top: 0.9rem;
+    color: var(--ink-2);
+    font-size: 0.9rem;
+  }
+}
+
+// the list's own stylesheet loads later, so these selectors are doubled up to outrank it
+.inbox .inbox__list {
+  width: 100%;
+}
+
+.ticket {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+
+  &__top {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__name {
+    font-weight: 700;
+  }
+
+  &__body {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--ink-2);
+    font-size: 0.92rem;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  &__intent {
+    color: var(--ink-2);
+    font-family: t.font('mono');
+    font-size: 0.78rem;
+  }
+}
+
+.case {
+  padding: m.fluid(1.25rem, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+
+  h3 {
+    margin-top: 2rem;
+    font-size: 1.3rem;
+  }
+
+  &__head h2 {
+    margin: 0.5rem 0 0.1rem;
+  }
+
+  &__from {
+    color: var(--ink-2);
+    font-family: t.font('mono');
+    font-size: 0.88rem;
+  }
+
+  &__reset {
+    margin: 1.5rem 0 0;
+    color: var(--ink-2);
+  }
+}
+
+.message {
+  margin: 1.2rem 0 0;
+  padding: 1rem 1.2rem;
+  border-left: 3px solid var(--line-2);
+  background: var(--paper-2);
+
+  figcaption {
+    margin-bottom: 0.4rem;
+    color: var(--ink-2);
+    font-size: 0.82rem;
+  }
+
+  p {
+    margin: 0;
+    font-family: t.font('display');
+    font-size: 1.3rem;
+    line-height: 1.35;
+  }
+}
+
+.confidence {
+  max-width: 30rem;
+
+  &__bar {
+    position: relative;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--paper-2);
+  }
+
+  &__fill {
+    display: block;
+    height: 100%;
+    border-radius: 5px;
+    background: var(--accent);
+  }
+
+  &__floor {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    background: var(--ink);
+  }
+
+  &__text {
+    margin: 0.45rem 0 0;
+    color: var(--ink-2);
+    font-size: 0.92rem;
+  }
+}
+
+.triage__model {
+  color: var(--ink-2);
+  font-family: t.font('mono');
+  font-size: 0.85rem;
+}
+
+.trace__line {
+  margin-bottom: 0.6rem;
+  color: var(--ink-2);
+}
+
+// the component dims finished steps to 55%, which is too faint to read; doubled to outrank it
+.trace .thought-line__step[data-done] .thought-line__step-text {
+  opacity: 1;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  padding: 0.5rem 0 0.5rem 2.4rem;
+  border-left: 2px solid var(--line);
+  margin-left: 0.8rem;
+  counter-increment: step;
+
+  &::before {
+    position: absolute;
+    top: 0.45rem;
+    left: -0.85rem;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 2px solid var(--line-2);
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--ink-2);
+    font-family: t.font('mono');
+    font-size: 0.75rem;
+    content: counter(step);
+  }
+
+  &__say {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  &--safety::before,
+  &--handover::before {
+    border-color: var(--person);
+    color: var(--person);
+  }
+
+  &--approval::before {
+    border-color: var(--waiting);
+    color: var(--waiting);
+  }
+
+  &--refused .step__say {
+    color: var(--alarm);
+  }
+
+  &__raw {
+    margin-top: 0.25rem;
+    font-size: 0.88rem;
+
+    summary {
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+
+    pre {
+      overflow-x: auto;
+      margin: 0.4rem 0 0;
+      padding: 0.7rem 0.8rem;
+      border-radius: 6px;
+      background: var(--paper-2);
+      font-family: t.font('mono');
+      font-size: 0.8rem;
+    }
+  }
+}
+
+.decide {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border: 2px solid var(--waiting);
+  border-radius: var(--radius);
+  background: var(--waiting-bg);
+
+  h3 {
+    margin-top: 0;
+  }
+
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+}
+
+.reply {
+  &__text {
+    margin: 0;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 1.05rem;
+  }
+
+  &__note {
+    margin-top: 0.6rem;
+    color: var(--ink-2);
+    font-size: 0.9rem;
+  }
+}
+
+.cite {
+  display: inline;
+  margin: 0 0.15rem;
+  padding: 0.05rem 0.5rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &[aria-expanded='true'] {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+.source {
+  margin-top: 0.8rem;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-wash);
+
+  &__title {
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+  }
+
+  &__note {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 0.88rem;
+  }
+}
+
+.handover {
+  margin-top: 2rem;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--person);
+  background: var(--person-bg);
+}

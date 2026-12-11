@@ -1,10 +1,33 @@
-# Open Desk: an AI support desk you can look inside
+# Glasshouse: an AI support desk with glass walls
 
 [![tests](https://github.com/Atharv1414/ai-support-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/Atharv1414/ai-support-desk/actions/workflows/ci.yml) **[See it live](https://atharv1414.github.io/ai-support-desk/)** (a recorded run)
 
 Customer messages are sorted by a **fine-tuned small language model** or whatever beats it, answered by an **agent** from a **retrieval** index with citations, and stopped for a person before any money moves. **React** and **SCSS** in front, **Python (FastAPI)** behind, **MySQL** underneath.
 
-[![Inbox with a refund waiting for a decision and a trace of what the agent did](docs/inbox.png)](https://atharv1414.github.io/ai-support-desk/)
+[![The desk: the inbox, a refund waiting for a decision, and each step the agent took](docs/desk.png)](https://atharv1414.github.io/ai-support-desk/)
+
+## The site
+
+A recorded run of the whole desk, in your browser. Every number and reply on it comes from [`web/src/recorded.json`](web/src/recorded.json), which [`scripts/export_demo.py`](scripts/export_demo.py) writes from a real run of the Python code.
+
+- **Desk.** Ten test messages in an inbox you can filter and move through with the keyboard. Each case shows the message (kept apart as data), how it was sorted and how sure the model was against the 45% floor, every tool call and its result, and the reply, with each cited help-centre section one click away. Smoke, a message that gives orders, and a question the help centre cannot answer all go to a person.
+- **A decision that is yours.** One refund waits for approval: slide to approve, or use the plain buttons, or decline. The recording holds what happened both ways, so the outcome you see is the one the agent produced.
+- **Evidence.** Accuracy with intervals, the gate's checks for each model, accuracy by intent, calibration and what happens if the desk only answers what it is surest of, all 54 mistakes of the model in service, and the drift checks.
+- **Help centre.** Search scores on tuning and held-out questions, refusal rates, and all 41 sections to read.
+
+<img src="docs/phone.png" alt="A reply on a phone with its cited help-centre section open" width="260">
+
+### React Bits
+
+Three components from [React Bits](https://github.com/DavidHDev/react-bits) by David Haz, copied into [`web/src/components/bits`](web/src/components/bits) with their CSS ported to SCSS, and the Hugeicons they import replaced by four inline SVG icons. All three respect reduced motion.
+
+| Component | Used for | Changed here |
+|---|---|---|
+| [AnimatedList](https://github.com/DavidHDev/react-bits/tree/main/src/content/Components/AnimatedList) | The inbox: a listbox that arrow keys move through | A name for the listbox; the sample items removed |
+| [ThoughtLine](https://github.com/DavidHDev/react-bits/tree/main/src/content/Micro/ThoughtLine) | The folded summary of the agent's steps | A name for its toggle button; finished steps kept readable |
+| [SlideCommit](https://github.com/DavidHDev/react-bits/tree/main/src/content/Micro/SlideCommit) | Slide to approve the refund (also a slider for the keyboard: End approves) | None beyond the icons |
+
+React Bits is MIT with the Commons Clause: used here as part of the site, not redistributed on its own.
 
 ## What was measured
 
@@ -18,7 +41,7 @@ Customer messages are sorted by a **fine-tuned small language model** or whateve
 
 I have left the result as it came out. The next step is real messages, not another training run.
 
-![Model comparison, calibration, confusion table and drift checks](docs/models.png)
+![Accuracy with intervals and the gate's checks for each model](docs/evidence.png)
 
 ## The parts
 
@@ -49,8 +72,8 @@ The rules sit below the model, so they hold whatever it asks for. Tests drive th
 | Suite | Count |
 |---|---|
 | Python, on SQLite and again on MySQL | 90, including six people approving one refund at once (MySQL) |
-| Web, unit and component | 11, including that the recording never pays without a decision and never shows another customer's order |
-| Browser, desktop and phone | 6: accessibility on every page in light and dark, no sideways scrolling, approval by keyboard |
+| Web, unit and component | 15, including that the recording never pays without a decision, never shows another customer their order, and only cites sections the search returned |
+| Browser, desktop and phone | 10: accessibility on every page and after each click in light and dark, no sideways scrolling, approval by keyboard on the slider, the inbox by keyboard, links to a case |
 
 LoRA is tested on a tiny random model, so no weights are downloaded: it changes nothing before training, only its own numbers train, and merging gives the same answers.
 
@@ -80,4 +103,4 @@ python scripts/export_demo.py                # records the demo again
 cd web && npm install && npm run dev
 ```
 
-Base model: SmolLM2-135M-Instruct by Hugging Face (Apache 2.0). Only the adapter is stored here. Code: MIT licence. Fonts: Instrument Sans and JetBrains Mono (SIL Open Font Licence).
+Base model: SmolLM2-135M-Instruct by Hugging Face (Apache 2.0). Only the adapter is stored here. Code: MIT licence. Fonts: Newsreader, Onest and Geist Mono (SIL Open Font Licence).

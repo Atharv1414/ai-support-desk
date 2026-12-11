@@ -1,4 +1,7 @@
-@use 'tokens';
-@use 'base';
-@use 'desk';
-@use 'page';
+// Layers, in order: base, layout, components. The React Bits pieces bring their own stylesheets
+// next to their components.
+@use 'base/base';
+@use 'layout/layout';
+@use 'components/controls';
+@use 'components/desk';
+@use 'components/charts';

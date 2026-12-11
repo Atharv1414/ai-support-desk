@@ -1,0 +1,67 @@
+// Design tokens. Sass maps are the source; they become custom properties so the dark theme can
+// override them without a second stylesheet. Glass, leaves and soil.
+@use 'sass:map';
+
+$light: (
+  'paper': #f2f4ef,
+  'paper-2': #e5eae2,
+  'card': #fbfcf9,
+  'ink': #10241f,
+  'ink-2': #4b5d57,
+  'line': #d3dbd2,
+  'line-2': #a9b8ad,
+  'accent': #1d6b4f,
+  'accent-ink': #fff,
+  'accent-wash': rgb(29 107 79 / 9%),
+  'waiting': #8a5a00,
+  'waiting-bg': #fbedc9,
+  'person': #3d4f9c,
+  'person-bg': #e2e6f8,
+  'answered': #1d6b4f,
+  'answered-bg': #d8efe3,
+  'alarm': #a3271a,
+  'alarm-bg': #f9dcd6,
+  'focus': #b4470f,
+);
+
+$dark: (
+  'paper': #0b1411,
+  'paper-2': #13211c,
+  'card': #101c18,
+  'ink': #e2eee7,
+  'ink-2': #9fb3aa,
+  'line': #22352e,
+  'line-2': #3b544a,
+  'accent': #7fd3a8,
+  'accent-ink': #0b1411,
+  'accent-wash': rgb(127 211 168 / 10%),
+  'waiting': #f2c46d,
+  'waiting-bg': #3a2c0c,
+  'person': #b0bcff,
+  'person-bg': #222a4f,
+  'answered': #7fd3a8,
+  'answered-bg': #143026,
+  'alarm': #ff9b8a,
+  'alarm-bg': #3d1a14,
+  'focus': #ffb070,
+);
+
+$fonts: (
+  'display': ('Newsreader Variable', georgia, serif),
+  'body': ('Onest Variable', system-ui, sans-serif),
+  'mono': ('Geist Mono Variable', ui-monospace, monospace),
+);
+
+@mixin custom-properties($map) {
+  @each $name, $value in $map {
+    --#{$name}: #{$value};
+  }
+}
+
+@function font($name) {
+  @if not map.has-key($fonts, $name) {
+    @error 'Unknown font #{$name}';
+  }
+
+  @return map.get($fonts, $name);
+}

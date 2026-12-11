@@ -1,0 +1,118 @@
+@use '../abstracts/tokens' as t;
+@use '../abstracts/mixins' as m;
+
+.wrap {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+}
+
+main {
+  display: block;
+  min-height: 60vh;
+}
+
+.recorded {
+  margin: 0;
+  padding: 0.45rem 1.25rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.masthead {
+  border-bottom: 1px solid var(--line);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0.9rem;
+  }
+
+  &__brand {
+    display: inline-flex;
+    gap: 0.55rem;
+    align-items: center;
+    color: var(--ink);
+    font-family: t.font('display');
+    font-size: 1.55rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.4rem;
+
+    a {
+      padding-block: 0.4rem;
+      border-bottom: 2px solid transparent;
+      color: var(--ink-2);
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--ink);
+      }
+
+      &[aria-current='page'] {
+        border-color: var(--accent);
+        color: var(--ink);
+      }
+    }
+  }
+}
+
+.mark {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.footer {
+  margin-top: 5rem;
+  padding-block: 2.5rem 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 0.95rem;
+
+  &__inner {
+    display: grid;
+    gap: 0.5rem 3rem;
+
+    @include m.above('md') {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  strong {
+    color: var(--ink);
+  }
+}
+
+.page {
+  padding-block: 3rem 1rem;
+}
+
+.lede {
+  max-width: 46rem;
+  color: var(--ink-2);
+  font-size: 1.1rem;
+}
+
+.note {
+  max-width: 46rem;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+
+.section {
+  margin-top: 3.5rem;
+}

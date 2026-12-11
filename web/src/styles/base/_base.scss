@@ -1,0 +1,123 @@
+@use '../abstracts/tokens' as t;
+@use '../abstracts/mixins' as m;
+
+:root {
+  @include t.custom-properties(t.$light);
+
+  --radius: 10px;
+  --shadow: 0 1px 0 rgb(16 36 31 / 6%), 0 18px 40px -26px rgb(16 36 31 / 45%);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    @include t.custom-properties(t.$dark);
+
+    --shadow: 0 1px 0 rgb(0 0 0 / 30%), 0 18px 40px -24px rgb(0 0 0 / 80%);
+
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: t.font('body');
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 0.5em;
+  font-family: t.font('display');
+  font-weight: 560;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: m.fluid(2.3rem, 3.8rem);
+}
+
+h2 {
+  font-size: m.fluid(1.6rem, 2.3rem);
+}
+
+h3 {
+  font-size: 1.35rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  @include m.focus-ring;
+}
+
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  @include m.visually-hidden;
+}
+
+.skip {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
